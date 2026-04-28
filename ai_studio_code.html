@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的 3D 模型展示</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <style>
+        body { margin: 0; background-color: #2c3e50; font-family: sans-serif; display: flex; flex-direction: column; height: 100vh; }
+        .controls { background-color: #34495e; padding: 15px; text-align: center; }
+        .controls select { padding: 8px; font-size: 16px; border-radius: 5px; }
+        .viewer-container { flex-grow: 1; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        model-viewer { width: 100%; height: 100%; max-width: 800px; background-color: #333; border-radius: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <label style="color:white;">請選擇模型：</label>
+        <select id="model-selector">
+            <!-- 這裡的 value 請填入你自己的檔案名稱 -->
+            <option value="merged-model.glb">MJ舞蹈</option>
+            <option value=HW1 "112213064 飯糰.glb">飯糰</option>
+        </select>
+    </div>
+
+    <div class="viewer-container">
+        <!-- 注意這裡！ src 預設讀取 mj.glb -->
+        <model-viewer 
+            id="my-viewer"
+            src="mj.glb" 
+            camera-controls 
+            autoplay 
+            environment-image="neutral"
+            shadow-intensity="1">
+        </model-viewer>
+    </div>
+<script>
+    const modelSelector = document.getElementById('model-selector');
+const viewer = document.getElementById('my-viewer');
+
+// 切換模型的程式碼
+modelSelector.addEventListener('change', (event) => {
+    viewer.src = event.target.value;
+});
+
+// 當模型載入完成時，檢查它有哪些動畫！
+viewer.addEventListener('load', () => {
+    const animations = viewer.availableAnimations;
+    
+    if (animations.length === 0) {
+        console.log("這個模型沒有包含任何動畫！");
+        alert("檢查結果：這個模型沒有包含任何動畫資料喔！");
+    } else {
+        console.log("太棒了！這個模型包含以下動畫：", animations);
+        // 如果有動畫，我們強制播放第一個動作
+        viewer.animationName = animations[0]; 
+        viewer.play(); // 強制開始播放
+    }
+});
+</script>
+</body>
+</html>
